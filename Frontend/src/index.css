@@ -158,3 +158,44 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ─── Global responsive button sizing ───────────────────────── */
+@media (max-width: 767px) {
+  .btn-primary,
+  .btn-ghost {
+    font-size: 11px;
+    padding:   11px 22px;
+  }
+}
+
+@media (max-width: 400px) {
+  .btn-primary,
+  .btn-ghost {
+    font-size: 11px;
+    padding:   11px 16px;
+    width:     100%;
+    justify-content: center;
+  }
+}
+
+/* ─── 1920px large screens ───────────────────────────────────── */
+@media (min-width: 1600px) {
+  .btn-primary,
+  .btn-ghost {
+    font-size: 14px;
+    padding:   16px 36px;
+  }
+
+  .section-label {
+    font-size: 12px;
+  }
+}
+
+/* ─── Short viewport (1920×550) ──────────────────────────────── */
+@media (max-height: 600px) and (min-width: 768px) {
+  .btn-primary,
+  .btn-ghost {
+    font-size: 11px;
+    padding:   10px 24px;
+  }
+}

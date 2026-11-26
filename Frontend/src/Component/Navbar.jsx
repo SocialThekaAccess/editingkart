@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { PlayIcon } from "../components/icons";
 import { NAV_LINKS } from "../constants";
+import Logo from "../assets/Logo.png";
 import "./Navbar.css";
 
 /* ── Services dropdown data ── */
@@ -168,10 +168,11 @@ export default function Navbar({ onNavigate, currentPage }) {
           aria-label="Go to home"
           className={`nb-logo ${logoAnimated ? "nb-logo--ready" : ""}`}
         >
-          <span className="nb-logo__icon">
-            <PlayIcon style={{ width: "13px", height: "13px", color: "#0A0A0A" }} />
-          </span>
-          <span className="nb-logo__text">Editing Cart</span>
+          <img
+            src={Logo}
+            alt="EditingKart Logo"
+            style={{ height: "56px", width: "auto", objectFit: "contain" }}
+          />
         </button>
 
         {/* ── Desktop nav ── */}

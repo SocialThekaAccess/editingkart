@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Logo from "../assets/Logo.png";
 
 /**
  * Full-screen intro overlay.
@@ -203,19 +204,16 @@ export default function Intro({ onDone }) {
           Welcome to
         </p>
 
-        <h1
+        <img
+          src={Logo}
+          alt="Editing Cart"
           style={{
-            fontFamily:    "var(--font-heading)",
-            fontSize:      "clamp(42px, 8vw, 88px)",
-            fontWeight:    600,
-            letterSpacing: "-0.025em",
-            lineHeight:    1.0,
-            color:         "#F5F0E8",
-            margin:        0,
+            height:     "clamp(80px, 12vw, 160px)",
+            width:      "auto",
+            objectFit:  "contain",
+            filter:     "drop-shadow(0 8px 32px rgba(201,168,76,0.35))",
           }}
-        >
-          Editing Cart
-        </h1>
+        />
 
         <p
           style={{

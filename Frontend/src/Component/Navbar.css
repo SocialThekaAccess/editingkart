@@ -1,38 +1,48 @@
 /* ============================================================
-   Navbar.css  –  Editing Cart  |  Minimal & Clean
+   Navbar.css  –  Editing Cart  |  3D Cinematic Navbar
    ============================================================ */
 
 /* ── Base header ── */
 .nb-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
-  background: transparent;
+  position:    fixed;
+  top:         0;
+  left:        0;
+  right:       0;
+  z-index:     50;
+  background:  transparent;
   border-bottom: 1px solid transparent;
   transition:
-    background    0.4s ease,
-    border-color  0.4s ease,
-    backdrop-filter 0.4s ease;
+    background       0.4s ease,
+    border-color     0.4s ease,
+    backdrop-filter  0.4s ease,
+    box-shadow       0.4s ease;
+  /* 3D perspective on the whole bar */
+  perspective:        800px;
 }
 
+/* Scrolled state — frosted glass with depth */
 .nb-header--scrolled {
-  background:     rgba(10, 10, 10, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom-color: rgba(255, 255, 255, 0.06);
+  background:              rgba(8, 7, 5, 0.75);
+  backdrop-filter:         blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border-bottom-color:     rgba(201, 168, 76, 0.14);
+  box-shadow:
+    0 1px 0   rgba(201, 168, 76, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.55),
+    0 2px 8px  rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 /* ── Inner container ── */
 .nb-inner {
-  max-width:      1280px;
-  margin:         0 auto;
-  padding:        0 40px;
-  height:         72px;
-  display:        flex;
-  align-items:    center;
+  width:           100%;
+  padding:         0 56px;
+  height:          90px;
+  display:         flex;
+  align-items:     center;
   justify-content: space-between;
+  /* subtle 3D tilt on the inner row */
+  transform-style: preserve-3d;
 }
 
 /* ============================================================
@@ -45,54 +55,58 @@
   background:  none;
   border:      none;
   cursor:      pointer;
-  padding:     0;
+  padding:     4px 0;
   opacity:     0;
-  transform:   translateX(-10px);
-  transition:  opacity 0.5s ease, transform 0.5s ease;
+  transform:   translateX(-14px) translateZ(0);
+  transition:
+    opacity   0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter    0.3s ease;
 }
 
 .nb-logo--ready {
   opacity:   1;
-  transform: translateX(0);
+  transform: translateX(0) translateZ(0);
 }
 
-.nb-logo__icon {
-  width:           32px;
-  height:          32px;
-  background:      #C9A84C;
-  display:         flex;
-  align-items:     center;
-  justify-content: center;
-  flex-shrink:     0;
-  border-radius:   4px;
-  transition:      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-                   box-shadow 0.35s ease;
+/* Logo hover — lifts forward in Z */
+.nb-logo:hover {
+  filter:    drop-shadow(0 0 18px rgba(201, 168, 76, 0.45));
+  transform: translateZ(8px) scale(1.03);
 }
 
-.nb-logo:hover .nb-logo__icon {
-  transform:  rotate(15deg) scale(1.08);
-  box-shadow: 0 0 16px rgba(201, 168, 76, 0.35);
+.nb-logo img {
+  height:      62px !important;
+  width:       auto;
+  object-fit:  contain;
+  transition:  transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+               filter    0.3s ease;
+  /* subtle 3D perspective tilt */
+  transform:   perspective(400px) rotateY(0deg);
+  filter:      drop-shadow(0 4px 12px rgba(201, 168, 76, 0.2));
 }
 
-.nb-logo__text {
-  font-family:    var(--font-heading, Georgia, serif);
-  font-size:      19px;
-  font-weight:    600;
-  color:          #F0EDE8;
-  letter-spacing: -0.01em;
-  transition:     color 0.2s;
-}
-
-.nb-logo:hover .nb-logo__text {
-  color: #C9A84C;
+.nb-logo:hover img {
+  transform: perspective(400px) rotateY(-6deg) scale(1.04);
+  filter:    drop-shadow(0 6px 20px rgba(201, 168, 76, 0.4));
 }
 
 /* ============================================================
    Desktop nav links
    ============================================================ */
 .nb-nav {
-  display:     flex;
-  align-items: center;
+  display:         flex;
+  align-items:     center;
+  /* 3D pill background behind the whole nav */
+  background:      rgba(255, 255, 255, 0.03);
+  border:          1px solid rgba(255, 255, 255, 0.06);
+  border-radius:   50px;
+  padding:         6px 10px;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
 }
 
 .nb-link {
@@ -105,22 +119,36 @@
   border:         none;
   cursor:         pointer;
   font-family:    var(--font-body, sans-serif);
-  font-size:      13px;
+  font-size:      14px;
   font-weight:    400;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color:          #7A7A7A;
-  padding:        8px 18px;
-  transition:     color 0.2s ease;
+  padding:        9px 22px;
+  border-radius:  40px;
+  transition:
+    color       0.2s ease,
+    background  0.2s ease,
+    transform   0.2s ease,
+    box-shadow  0.2s ease;
 }
 
 .nb-link:hover {
-  color: #F0EDE8;
+  color:      #F0EDE8;
+  background: rgba(255, 255, 255, 0.05);
+  transform:  translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
 .nb-link--active {
-  color: #F0EDE8;
+  color:      #F0EDE8;
+  background: rgba(201, 168, 76, 0.08);
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(201, 168, 76, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
 }
 
+/* Active dot */
 .nb-link__dot {
   display:       block;
   width:         4px;
@@ -131,6 +159,7 @@
   opacity:       0;
   transform:     scale(0);
   transition:    opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow:    0 0 6px rgba(201, 168, 76, 0.7);
 }
 
 .nb-link--active .nb-link__dot {
@@ -148,64 +177,55 @@
 .nb-link__label-row {
   display:     flex;
   align-items: center;
-  gap:         5px;
+  gap:         6px;
 }
 
 .nb-link__chevron {
   width:      8px;
   height:     8px;
   color:      currentColor;
-  transition: transform 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .nb-link__chevron--open {
   transform: rotate(180deg);
 }
 
+/* Dropdown panel — 3D card with depth */
 .nb-dropdown__panel {
   position:        absolute;
-  top:             calc(100% + 12px);
+  top:             calc(100% + 16px);
   left:            50%;
-  transform:       translate(-50%, -6px) scale(0.97);
-  background:      rgba(8, 7, 5, 0.96);
-  border:          1px solid rgba(201, 168, 76, 0.12);
-  border-radius:   14px;
-  box-shadow:      0 20px 60px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  padding:         8px;
+  transform:       translate(-50%, -8px) scale(0.95) rotateX(-6deg);
+  transform-origin: top center;
+  background:      rgba(10, 8, 6, 0.92);
+  border:          1px solid rgba(201, 168, 76, 0.16);
+  border-radius:   18px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.85),
+    0 8px 24px  rgba(0, 0, 0, 0.5),
+    0 0   0 1px rgba(255, 255, 255, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter:         blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  padding:         10px;
   opacity:         0;
   pointer-events:  none;
-  transform-origin: top center;
-  transition:      opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  perspective:     600px;
+  transition:
+    opacity   0.25s ease,
+    transform 0.3s  cubic-bezier(0.16, 1, 0.3, 1);
   z-index:         60;
-  overflow:        hidden;
 
-  /* bubble layout */
   display:         flex;
   flex-direction:  row;
   gap:             4px;
 }
 
-.nb-dropdown__panel::before {
-  display: none;  
-  content:      "";
-  position:     absolute;
-  top:          -6px;
-  left:         50%;
-  width:        12px;
-  height:       12px;
-  background:   rgb(20, 18, 15);
-  border-left:  1px solid rgba(201, 168, 76, 0.16);
-  border-top:   1px solid rgba(201, 168, 76, 0.16);
-  transform:    translateX(-50%) rotate(45deg);
-  border-radius: 2px 0 0 0;
-}
-
 .nb-dropdown__panel--open {
   opacity:        1;
   pointer-events: auto;
-  transform:      translate(-50%, 0) scale(1);
+  transform:      translate(-50%, 0) scale(1) rotateX(0deg);
 }
 
 .nb-dropdown__eyebrow {
@@ -217,44 +237,58 @@
   flex-direction: column;
   align-items:    center;
   gap:            8px;
-  min-width:      72px;
+  min-width:      80px;
   text-align:     center;
   background:     none;
-  border:         none;
+  border:         1px solid transparent;
   cursor:         pointer;
-  border-radius:  10px;
-  padding:        12px 10px;
-  transition:     background 0.2s ease, transform 0.2s ease;
+  border-radius:  12px;
+  padding:        14px 12px;
+  transition:
+    background   0.25s ease,
+    transform    0.3s  cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.25s ease,
+    box-shadow   0.25s ease;
 }
 
 .nb-dropdown__item:hover {
-  background: rgba(201, 168, 76, 0.08);
-  transform:  translateY(-2px);
+  background:   rgba(201, 168, 76, 0.07);
+  border-color: rgba(201, 168, 76, 0.18);
+  transform:    translateY(-3px) translateZ(8px);
+  box-shadow:   0 8px 24px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(201, 168, 76, 0.1);
 }
 
 .nb-dropdown__item-icon {
   display:         flex;
   align-items:     center;
   justify-content: center;
-  width:           42px;
-  height:          42px;
+  width:           46px;
+  height:          46px;
   flex-shrink:     0;
-  border-radius:   12px;
-  background:      rgba(201, 168, 76, 0.12);
+  border-radius:   14px;
+  background:      rgba(201, 168, 76, 0.1);
   color:           #C9A84C;
-  transition:      background 0.25s ease, color 0.25s ease,
-                   transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border:          1px solid rgba(201, 168, 76, 0.15);
+  box-shadow:      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    background  0.25s ease,
+    color       0.25s ease,
+    transform   0.3s  cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow  0.25s ease;
 }
 
 .nb-dropdown__item-icon svg {
-  width:  18px;
-  height: 18px;
+  width:  20px;
+  height: 20px;
 }
 
 .nb-dropdown__item:hover .nb-dropdown__item-icon {
   background: #C9A84C;
   color:      #0A0A0A;
-  transform:  scale(1.08) rotate(-5deg);
+  transform:  scale(1.1) rotate(-8deg);
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .nb-dropdown__item-text {
@@ -264,11 +298,11 @@
 }
 
 .nb-dropdown__item-title {
-  font-family: var(--font-body, sans-serif);
-  font-size:   11px;
-  font-weight: 500;
-  color:       #A89060;
-  letter-spacing: 0.02em;
+  font-family:    var(--font-body, sans-serif);
+  font-size:      12px;
+  font-weight:    500;
+  color:          #B09870;
+  letter-spacing: 0.03em;
 }
 
 .nb-dropdown__item-desc {
@@ -276,42 +310,63 @@
 }
 
 /* ============================================================
-   CTA button
+   CTA button — 3D raised gold button
    ============================================================ */
 .nb-cta {
   display:         inline-flex;
   align-items:     center;
   justify-content: center;
   font-family:     var(--font-body, sans-serif);
-  font-size:       11px;
-  font-weight:     600;
-  letter-spacing:  0.12em;
+  font-size:       12px;
+  font-weight:     700;
+  letter-spacing:  0.14em;
   text-transform:  uppercase;
   color:           #0A0A0A;
-  background:      #C9A84C;
+  background:      linear-gradient(135deg, #E2C46A 0%, #C9A84C 50%, #A88830 100%);
   border:          none;
   cursor:          pointer;
-  padding:         11px 24px;
-  border-radius:   4px;
-  transition:      background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  padding:         13px 28px;
+  border-radius:   6px;
+  /* 3D raised effect */
+  box-shadow:
+    0 1px 0   rgba(255, 255, 255, 0.25) inset,
+    0 -1px 0  rgba(0, 0, 0, 0.3) inset,
+    0 4px 0   #7A5F20,
+    0 6px 16px rgba(201, 168, 76, 0.3),
+    0 2px 8px  rgba(0, 0, 0, 0.4);
+  transform:  translateY(0) translateZ(0);
+  transition:
+    transform   0.15s ease,
+    box-shadow  0.15s ease,
+    background  0.2s  ease;
 }
 
 .nb-cta:hover {
-  background:  #D4B866;
-  transform:   translateY(-1px);
-  box-shadow:  0 4px 18px rgba(201, 168, 76, 0.28);
+  background: linear-gradient(135deg, #EDD27A 0%, #D4B866 50%, #B8942C 100%);
+  transform:  translateY(-2px) translateZ(4px);
+  box-shadow:
+    0 1px 0   rgba(255, 255, 255, 0.3) inset,
+    0 -1px 0  rgba(0, 0, 0, 0.3) inset,
+    0 6px 0   #7A5F20,
+    0 10px 28px rgba(201, 168, 76, 0.45),
+    0 4px 12px  rgba(0, 0, 0, 0.5);
 }
 
 .nb-cta:active {
-  transform:  translateY(0);
-  box-shadow: none;
+  transform:  translateY(3px) translateZ(0);
+  box-shadow:
+    0 1px 0   rgba(255, 255, 255, 0.2) inset,
+    0 -1px 0  rgba(0, 0, 0, 0.3) inset,
+    0 1px 0   #7A5F20,
+    0 2px 8px  rgba(201, 168, 76, 0.2),
+    0 1px 4px  rgba(0, 0, 0, 0.3);
 }
 
 .nb-cta--full {
   width:      100%;
   margin-top: 16px;
   font-size:  12px;
-  padding:    13px 24px;
+  padding:    14px 24px;
 }
 
 .nb-cta--mini {
@@ -328,10 +383,24 @@
   display:        flex;
   flex-direction: column;
   gap:            5px;
-  background:     none;
-  border:         none;
+  background:     rgba(255, 255, 255, 0.04);
+  border:         1px solid rgba(255, 255, 255, 0.08);
+  border-radius:  8px;
   cursor:         pointer;
-  padding:        8px;
+  padding:        10px 10px;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.nb-burger:hover {
+  background: rgba(201, 168, 76, 0.08);
+  border-color: rgba(201, 168, 76, 0.2);
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .nb-burger__line {
@@ -356,25 +425,34 @@
 }
 
 /* ============================================================
-   Mobile drawer
+   Mobile drawer — 3D slide-in
    ============================================================ */
 .nb-drawer {
-  overflow:   hidden;
-  max-height: 0;
-  opacity:    0;
-  transition: max-height 0.35s ease, opacity 0.25s ease;
-  border-top: 1px solid transparent;
-  background: rgba(10, 10, 10, 0.97);
+  overflow:    hidden;
+  max-height:  0;
+  opacity:     0;
+  transform:   rotateX(-4deg);
+  transform-origin: top center;
+  transition:
+    max-height  0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity     0.3s ease,
+    transform   0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border-top:  1px solid transparent;
+  background:  rgba(8, 7, 5, 0.97);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
 }
 
 .nb-drawer--open {
-  max-height:       460px;
+  max-height:       520px;
   opacity:          1;
-  border-top-color: rgba(255, 255, 255, 0.06);
+  transform:        rotateX(0deg);
+  border-top-color: rgba(201, 168, 76, 0.1);
 }
 
 .nb-drawer__inner {
-  padding: 16px 24px 28px;
+  padding: 20px 28px 32px;
 }
 
 .nb-drawer__link {
@@ -388,15 +466,16 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   cursor:        pointer;
   font-family:   var(--font-body, sans-serif);
-  font-size:     14px;
+  font-size:     15px;
   font-weight:   400;
   color:         #7A7A7A;
-  padding:       13px 8px;
-  transition:    color 0.2s ease;
+  padding:       14px 10px;
+  transition:    color 0.2s ease, padding-left 0.2s ease;
 }
 
 .nb-drawer__link:hover {
-  color: #F0EDE8;
+  color:        #F0EDE8;
+  padding-left: 16px;
 }
 
 .nb-drawer__link--active {
@@ -409,9 +488,10 @@
   top:           50%;
   transform:     translateY(-50%);
   width:         2px;
-  height:        16px;
-  background:    #C9A84C;
+  height:        18px;
+  background:    linear-gradient(to bottom, #E2C46A, #C9A84C);
   border-radius: 1px;
+  box-shadow:    0 0 8px rgba(201, 168, 76, 0.5);
 }
 
 /* ============================================================
@@ -430,7 +510,7 @@
   height:      9px;
   color:       #7A7A7A;
   margin-left: auto;
-  transition:  transform 0.25s ease;
+  transition:  transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .nb-drawer__chevron--open {
@@ -440,17 +520,21 @@
 .nb-drawer__submenu {
   overflow:      hidden;
   max-height:    0;
-  background:    rgba(201, 168, 76, 0.05);
-  border:        1px solid rgba(201, 168, 76, 0.14);
-  border-radius: 12px;
+  background:    rgba(201, 168, 76, 0.04);
+  border:        1px solid rgba(201, 168, 76, 0.12);
+  border-radius: 14px;
   opacity:       0;
-  transition:    max-height 0.3s ease, margin-bottom 0.3s ease, opacity 0.25s ease;
+  transition:
+    max-height   0.35s ease,
+    margin-bottom 0.35s ease,
+    opacity      0.28s ease;
   margin-bottom: 0;
+  box-shadow:    inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .nb-drawer__submenu--open {
-  max-height:    220px;
-  margin-bottom: 12px;
+  max-height:    240px;
+  margin-bottom: 14px;
   opacity:       1;
 }
 
@@ -458,63 +542,159 @@
   display:        flex;
   flex-direction: column;
   gap:            2px;
-  padding:        6px;
+  padding:        8px;
 }
 
 .nb-drawer__subitem {
   display:       flex;
   align-items:   center;
-  gap:           10px;
+  gap:           12px;
   width:         100%;
   text-align:    left;
   background:    none;
   border:        none;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor:        pointer;
-  padding:       9px 10px;
-  transition:    background 0.2s ease;
+  padding:       10px 12px;
+  transition:
+    background  0.2s ease,
+    transform   0.2s ease;
 }
 
 .nb-drawer__subitem:hover {
   background: rgba(201, 168, 76, 0.1);
+  transform:  translateX(4px);
 }
 
 .nb-drawer__subitem-icon {
   display:         flex;
   align-items:     center;
   justify-content: center;
-  width:           30px;
-  height:          30px;
+  width:           34px;
+  height:          34px;
   flex-shrink:     0;
-  border-radius:   8px;
-  background:      rgba(201, 168, 76, 0.14);
+  border-radius:   10px;
+  background:      rgba(201, 168, 76, 0.12);
   color:           #C9A84C;
+  border:          1px solid rgba(201, 168, 76, 0.15);
+  box-shadow:      0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .nb-drawer__subitem-icon svg {
-  width:  14px;
-  height: 14px;
+  width:  15px;
+  height: 15px;
 }
 
 .nb-drawer__subitem-title {
   font-family: var(--font-body, sans-serif);
-  font-size:   13.5px;
+  font-size:   14px;
   font-weight: 500;
   color:       #F0EDE8;
 }
 
 /* ============================================================
-   Responsive helpers
+   Responsive
    ============================================================ */
 @media (min-width: 768px) {
   .nb-show-mobile { display: none !important; }
 }
 
+/* ── 1920px wide screens ── */
+@media (min-width: 1600px) {
+  .nb-inner {
+    padding: 0 80px;
+    height:  96px;
+  }
+
+  .nb-logo img {
+    height: 68px !important;
+  }
+
+  .nb-link {
+    font-size: 15px;
+    padding:   10px 24px;
+  }
+
+  .nb-cta {
+    font-size: 13px;
+    padding:   15px 34px;
+  }
+}
+
+/* ── Short viewport (1920×550) ── */
+@media (max-height: 600px) and (min-width: 768px) {
+  .nb-inner {
+    height: 60px;
+  }
+
+  .nb-logo img {
+    height: 36px !important;
+  }
+
+  .nb-link {
+    font-size: 12px;
+    padding:   7px 14px;
+  }
+
+  .nb-cta {
+    padding:   9px 20px;
+    font-size: 11px;
+  }
+
+  .nb-dropdown__panel {
+    top: calc(100% + 6px);
+  }
+}
+
+/* ── Tablet (768–1024px) ── */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .nb-inner {
+    padding: 0 28px;
+    height:  72px;
+  }
+
+  .nb-logo img {
+    height: 48px !important;
+  }
+
+  .nb-link {
+    font-size: 13px;
+    padding:   8px 14px;
+  }
+
+  .nb-cta {
+    padding:   10px 20px;
+    font-size: 11px;
+  }
+}
+
+/* ── Mobile (< 768px) ── */
 @media (max-width: 767px) {
   .nb-hide-mobile { display: none !important; }
 
   .nb-inner {
     padding: 0 20px;
-    height:  62px;
+    height:  66px;
+  }
+
+  .nb-logo img {
+    height: 36px !important;
+  }
+
+  .nb-cta--full {
+    padding:   13px 24px;
+    font-size: 12px;
+  }
+}
+
+/* ── Small mobile (< 400px) ── */
+@media (max-width: 400px) {
+  .nb-inner {
+    padding: 0 14px;
+    height:  60px;
+  }
+
+  .nb-logo img {
+    height: 30px !important;
   }
 }
