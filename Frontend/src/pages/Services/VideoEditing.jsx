@@ -51,6 +51,158 @@ const STATS = [
   { value: "100%", label: "Satisfaction" },
 ];
 
+/* Negative delay: animation page load se hi chalti dikhe */
+const d = (seconds) => ({ animationDelay: `-${seconds}s` });
+
+const BARS = Array.from({ length: 18 }, (_, i) => i);
+const FRAMES = Array.from({ length: 12 }, (_, i) => i);
+
+/* ── 1. Precision Cutting: chalti film strip + kainchi ── */
+const Cutting = () => (
+  <>
+    <g className="fv-film">
+      {FRAMES.map((i) => (
+        <g key={i} transform={`translate(${i * 40} 0)`}>
+          <rect x="2" y="34" width="36" height="42" rx="3" className="fv-frame" />
+          <rect x="8" y="39" width="8" height="4" className="fv-hole" />
+          <rect x="24" y="39" width="8" height="4" className="fv-hole" />
+          <rect x="8" y="67" width="8" height="4" className="fv-hole" />
+          <rect x="24" y="67" width="8" height="4" className="fv-hole" />
+        </g>
+      ))}
+    </g>
+    <line x1="120" y1="28" x2="120" y2="92" className="fv-cutline" />
+    <g transform="translate(120 20)">
+      <g className="fv-blade-a">
+        <path d="M0 0 L5 26" className="fv-stroke" />
+        <circle cx="-3" cy="-9" r="6" className="fv-stroke" />
+      </g>
+      <g className="fv-blade-b">
+        <path d="M0 0 L-5 26" className="fv-stroke" />
+        <circle cx="3" cy="-9" r="6" className="fv-stroke" />
+      </g>
+    </g>
+  </>
+);
+
+/* ── 2. Color Grading: ghoomte color wheels ── */
+const Grading = () => (
+  <>
+    {[
+      ["#4fd1c5", 52],
+      ["#c9a84c", 120],
+      ["#ff7a59", 188],
+    ].map(([color, x], i) => (
+      <g key={x} transform={`translate(${x} 45)`}>
+        <circle r="26" className="fv-ring" />
+        <circle r="26" stroke={color} strokeDasharray="70 94" className="fv-arc fv-spin" style={d(i * 1.3)} />
+        <g className="fv-wander" style={d(i * 0.9)}>
+          <circle r="5" fill={color} />
+        </g>
+        <rect x="-26" y="36" width="52" height="4" rx="2" className="fv-track" />
+        <rect x="-26" y="36" width="52" height="4" rx="2" fill={color} className="fv-level" style={d(i * 0.7)} />
+      </g>
+    ))}
+  </>
+);
+
+/* ── 3. Sound Design: DJ disc + live beats ── */
+const Sound = () => (
+  <>
+    <g transform="translate(46 55)">
+      <g className="fv-spin">
+        <circle r="30" className="fv-disc" />
+        <circle r="22" className="fv-groove" />
+        <circle r="15" className="fv-groove" />
+        <circle r="8" fill="#c9a84c" />
+        <path d="M0 -27 A27 27 0 0 1 23 -14" className="fv-shine" />
+      </g>
+      <circle r="2" fill="#101114" />
+    </g>
+    {BARS.map((i) => (
+      <rect
+        key={i}
+        x={92 + i * 8}
+        y="22"
+        width="5"
+        height="66"
+        rx="2"
+        className="fv-bar"
+        style={{ ...d((i * 0.37) % 1.4), animationDuration: `${0.6 + (i % 5) * 0.14}s` }}
+      />
+    ))}
+  </>
+);
+
+/* ── 4. Multi-Format: 16:9, 9:16, 1:1 ── */
+const Formats = () => (
+  <>
+    {[
+      ["16:9", 64, 27, 112, 63],
+      ["9:16", 100, 18, 40, 71],
+      ["1:1", 86, 22, 68, 68],
+    ].map(([label, x, y, w, h], i) => (
+      <g key={label} className="fv-format" style={d(6 - i * 2)}>
+        <rect x={x} y={y} width={w} height={h} rx="6" className="fv-screen" />
+        <path d="M113 48 L131 58 L113 68 Z" fill="#c9a84c" />
+        <text x="214" y="62" className="fv-text">{label}</text>
+      </g>
+    ))}
+  </>
+);
+
+/* ── 5. Fast Turnaround: bijli + render bar ── */
+const Fast = () => (
+  <>
+    {[30, 46, 62].map((y, i) => (
+      <line key={y} x1="24" y1={y} x2="78" y2={y} className="fv-speed" style={d(i * 0.3)} />
+    ))}
+    <path d="M126 14 L102 52 H118 L112 80 L140 40 H123 Z" className="fv-bolt" />
+    <text x="190" y="54" className="fv-big">48H</text>
+    <rect x="24" y="88" width="192" height="5" rx="2.5" className="fv-track" />
+    <rect x="24" y="88" width="192" height="5" rx="2.5" fill="#c9a84c" className="fv-load" />
+  </>
+);
+
+/* ── 6. Unlimited Revisions: loop + versions ── */
+const Revisions = () => (
+  <>
+    <g transform="translate(76 55)">
+      <g className="fv-spin">
+        <path d="M-28 -8 A29 29 0 0 1 24 -16 M24 -30 V-16 H10" className="fv-stroke" />
+        <path d="M28 8 A29 29 0 0 1 -24 16 M-24 30 V16 H-10" className="fv-stroke" />
+      </g>
+    </g>
+    {["V1", "V2", "V3"].map((v, i) => (
+      <g key={v} className="fv-format" style={d(6 - i * 2)}>
+        <text x="164" y="66" className="fv-big">{v}</text>
+      </g>
+    ))}
+  </>
+);
+
+const VISUALS = {
+  "Precision Cutting": Cutting,
+  "Color Grading": Grading,
+  "Sound Design": Sound,
+  "Multi-Format Delivery": Formats,
+  "Fast Turnaround": Fast,
+  "Unlimited Revisions": Revisions,
+};
+
+function FeatureVisual({ name }) {
+  const Visual = VISUALS[name];
+  if (!Visual) return null;
+  return (
+    <div className="fv-box" aria-hidden="true">
+      <span className="fv-live">LIVE</span>
+      <svg viewBox="0 0 240 100" className="fv-svg">
+        <Visual />
+      </svg>
+    </div>
+  );
+}
+
 export default function VideoEditing() {
   const navigate = useNavigate();
   
@@ -214,7 +366,7 @@ export default function VideoEditing() {
           <div className="sp-cards-grid">
             {FEATURES.map((f) => (
               <div key={f.title} className="sp-card">
-                <span className="sp-card__icon" role="img" aria-hidden="true">{f.icon}</span>
+                <FeatureVisual name={f.title} />
                 <h3 className="sp-card__title">{f.title}</h3>
                 <p className="sp-card__desc">{f.desc}</p>
               </div>

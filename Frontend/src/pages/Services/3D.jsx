@@ -42,13 +42,156 @@ const FEATURES = [
   { icon: "📐", title: "Architectural Viz",     desc: "Interior and exterior walk-throughs. Photorealistic renders for real estate and design." },
 ];
 
-const TOOLS = ["Cinema 4D", "Blender", "3ds Max", "After Effects", "Redshift", "Octane Render", "ZBrush", "Substance Painter", "Houdini"];
+const TOOLS = [
+  { short: "C4D", name: "Cinema 4D",         use: "Animation & motion design", color: "#5aa9ff" },
+  { short: "Bl",  name: "Blender",           use: "Modelling & animation",     color: "#ff9a3d" },
+  { short: "3ds", name: "3ds Max",           use: "Architectural modelling",   color: "#35c4b5" },
+  { short: "Ae",  name: "After Effects",     use: "Compositing & titles",      color: "#a99bff" },
+  { short: "Rs",  name: "Redshift",          use: "Fast GPU rendering",        color: "#ff5c5c" },
+  { short: "Oc",  name: "Octane Render",     use: "Photoreal rendering",       color: "#c9a84c" },
+  { short: "Zb",  name: "ZBrush",            use: "Digital sculpting",         color: "#e07a5f" },
+  { short: "Sp",  name: "Substance Painter", use: "Textures & materials",      color: "#6fcf6a" },
+  { short: "Hd",  name: "Houdini",           use: "Simulations & FX",          color: "#ff7a2f" },
+];
 
 const STATS = [
   { value: "60+",  label: "3D Projects" },
   { value: "4K",   label: "Render Output" },
   { value: "360°", label: "Product Viz" },
 ];
+
+/* ══════════ Feature card animations (SVG) ══════════ */
+
+/* Ghoomta cube: har frame ke points pehle se calculate */
+const cubePath = (angle) => {
+  const points = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([x, y, z]) => {
+    const rx = x * Math.cos(angle) - z * Math.sin(angle);
+    const rz = x * Math.sin(angle) + z * Math.cos(angle);
+    return `${(120 + rx * 26).toFixed(1)} ${(50 + y * 24 + rz * 9).toFixed(1)}`;
+  });
+  const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  return edges.map(([a, b]) => `M${points[a]} L${points[b]}`).join(" ");
+};
+const CUBE_FRAMES = Array.from({ length: 25 }, (_, i) => cubePath((i / 24) * (Math.PI / 2) + 0.3));
+
+const delay = (s) => ({ animationDelay: `-${s}s` });
+
+const Modelling = () => (
+  <>
+    {[72, 82, 92].map((y) => <line key={y} x1="30" y1={y} x2="210" y2={y} className="d3-grid" />)}
+    <path d={CUBE_FRAMES[0]} className="d3-line">
+      <animate attributeName="d" values={CUBE_FRAMES.join(";")} dur="3s" repeatCount="indefinite" />
+    </path>
+  </>
+);
+
+const Motion = () => (
+  <>
+    <circle cx="60" cy="40" r="14" fill="#ff7a59" className="d3-bounce" />
+    <rect x="106" y="26" width="28" height="28" rx="4" fill="#c9a84c" className="d3-turn" />
+    <path d="M180 24 L198 54 H162 Z" fill="#4fd1c5" className="d3-pop" />
+    <line x1="24" y1="82" x2="216" y2="82" className="d3-grid" />
+    {[50, 90, 140, 190].map((x) => <rect key={x} x={x - 3} y="79" width="6" height="6" fill="#e2c46a" transform={`rotate(45 ${x} 82)`} />)}
+    <line x1="24" y1="72" x2="24" y2="92" className="d3-playhead" />
+  </>
+);
+
+const Lighting = () => (
+  <>
+    <defs>
+      <radialGradient id="d3-shade" cx="0.35" cy="0.3" r="0.75">
+        <stop offset="0" stopColor="#fff6d8" />
+        <stop offset="0.35" stopColor="#c9a84c" />
+        <stop offset="1" stopColor="#1c1608" />
+        <animate attributeName="cx" values="0.25;0.75;0.25" dur="4s" repeatCount="indefinite" />
+      </radialGradient>
+    </defs>
+    <ellipse cx="120" cy="87" rx="34" ry="6" fill="#000">
+      <animate attributeName="cx" values="138;102;138" dur="4s" repeatCount="indefinite" />
+    </ellipse>
+    <circle cx="120" cy="52" r="32" fill="url(#d3-shade)" />
+    <circle cy="18" r="6" fill="#fff6d8" className="d3-blink">
+      <animate attributeName="cx" values="60;180;60" dur="4s" repeatCount="indefinite" />
+    </circle>
+  </>
+);
+
+const Particles = () => (
+  <>
+    {Array.from({ length: 28 }, (_, i) => (
+      <circle
+        key={i}
+        cx={120 + ((i * 37) % 70) - 35}
+        cy="86"
+        r={2 + (i % 4)}
+        fill={["#ff7a59", "#c9a84c", "#e2c46a", "#4fd1c5"][i % 4]}
+        className="d3-particle"
+        style={{ "--x": `${((i * 53) % 90) - 45}px`, ...delay((i * 0.29) % 2.4) }}
+      />
+    ))}
+    <ellipse cx="120" cy="90" rx="42" ry="5" className="d3-line" />
+  </>
+);
+
+/* Smartwatch: podium par dheere ghoomti hui */
+const Product = () => (
+  <>
+    <ellipse cx="120" cy="88" rx="58" ry="8" fill="#24262c" stroke="rgba(226,196,106,0.6)" />
+    <ellipse cx="120" cy="50" rx="66" ry="15" className="d3-orbit" />
+    <g className="d3-float">
+      <g className="d3-swivel">
+        <rect x="107" y="6" width="26" height="24" rx="6" fill="#3b3d45" />
+        <rect x="107" y="60" width="26" height="24" rx="6" fill="#3b3d45" />
+        <rect x="94" y="20" width="52" height="50" rx="15" fill="#c9a84c" />
+        <rect x="146" y="36" width="5" height="14" rx="2" fill="#e2c46a" />
+        <rect x="99" y="25" width="42" height="40" rx="11" fill="#08090b" />
+        <circle cx="120" cy="45" r="15" fill="none" stroke="#4fd1c5" strokeWidth="3" strokeLinecap="round" strokeDasharray="94.2" className="d3-ring" transform="rotate(-90 120 45)" />
+        <text x="120" y="49" className="d3-time">10:10</text>
+      </g>
+    </g>
+    <circle r="3.5" fill="#ff4d4d">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M186 50 A66 15 0 1 1 54 50 A66 15 0 1 1 186 50" />
+    </circle>
+    <text x="210" y="84" className="d3-label">360°</text>
+  </>
+);
+
+const Architecture = () => (
+  <>
+    <circle cx="200" cy="24" r="9" fill="#e2c46a" className="d3-blink" />
+    {[[40, 44], [78, 68], [116, 52], [154, 76]].map(([x, h], i) => (
+      <g key={x} className="d3-rise" style={delay(i * 0.25)}>
+        <rect x={x} y={90 - h} width="32" height={h} className="d3-building" />
+        {Array.from({ length: Math.floor((h - 8) / 12) * 2 }, (_, w) => (
+          <rect key={w} x={x + 7 + (w % 2) * 12} y={90 - h + 7 + Math.floor(w / 2) * 12} width="6" height="6" fill="#e2c46a" className="d3-blink" style={delay((w * 0.4 + i) % 1.6)} />
+        ))}
+      </g>
+    ))}
+    <line x1="24" y1="90" x2="216" y2="90" className="d3-line" />
+  </>
+);
+
+const VISUALS = {
+  "3D Modelling": Modelling,
+  "Motion Graphics": Motion,
+  "Lighting & Shading": Lighting,
+  "Particle & Simulation": Particles,
+  "Product Visualization": Product,
+  "Architectural Viz": Architecture,
+};
+
+function FeatureVisual({ name }) {
+  const Visual = VISUALS[name];
+  if (!Visual) return null;
+  return (
+    <div className="d3-box" aria-hidden="true">
+      <span className="d3-live">LIVE</span>
+      <svg viewBox="0 0 240 100" className="d3-svg">
+        <Visual />
+      </svg>
+    </div>
+  );
+}
 
 export default function ThreeD() {
   const navigate = useNavigate();
@@ -201,7 +344,7 @@ export default function ThreeD() {
           <div className="sp-cards-grid">
             {FEATURES.map((f) => (
               <div key={f.title} className="sp-card">
-                <span className="sp-card__icon" role="img" aria-hidden="true">{f.icon}</span>
+                <FeatureVisual name={f.title} />
                 <h3 className="sp-card__title">{f.title}</h3>
                 <p className="sp-card__desc">{f.desc}</p>
               </div>
@@ -214,8 +357,17 @@ export default function ThreeD() {
         <div className="sp-section-label">Tools We Use</div>
         <h2 className="sp-section-heading">Industry-Standard 3D Pipeline</h2>
         <div className="sp-divider" />
-        <div className="sp-tools-grid">
-          {TOOLS.map((t) => <span key={t} className="sp-tool-pill">{t}</span>)}
+        <div className="d3-tools">
+          {TOOLS.map((t, i) => (
+            <div key={t.name} className="d3-tool" style={{ "--c": t.color, "--d": `${i * 0.25}s` }}>
+              <span className="d3-tool__icon">{t.short}</span>
+              <div>
+                <h3 className="d3-tool__name">{t.name}</h3>
+                <p className="d3-tool__use">{t.use}</p>
+              </div>
+              <span className="d3-tool__bar" />
+            </div>
+          ))}
         </div>
       </section>
 

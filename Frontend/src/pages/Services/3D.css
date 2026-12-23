@@ -613,3 +613,51 @@
   color:        #c9a84c;
   transform:    translateY(-2px);
 }
+
+/* ══════════ Feature card animations ══════════ */
+.d3-box { position: relative; margin-bottom: 24px; padding: 14px 8px 8px; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 120%, rgba(201,168,76,0.22), transparent 70%), #101114; }
+.d3-svg { display: block; width: 100%; height: auto; }
+.d3-live { position: absolute; top: 8px; right: 10px; display: flex; align-items: center; gap: 5px; font: 700 8px var(--font-body, sans-serif); letter-spacing: 0.18em; color: rgba(255,255,255,0.7); }
+.d3-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ff4d4d; animation: d3-blink 1.2s ease-in-out infinite; }
+.d3-line { fill: none; stroke: #e2c46a; stroke-width: 2; stroke-linecap: round; }
+.d3-grid { stroke: rgba(255,255,255,0.14); stroke-width: 1; }
+.d3-label { fill: #e2c46a; font: 700 18px var(--font-heading, serif); text-anchor: middle; }
+.d3-blink { animation: d3-blink 1.6s ease-in-out infinite; }
+.d3-bounce, .d3-turn, .d3-pop, .d3-rise { transform-box: fill-box; }
+.d3-bounce { animation: d3-bounce 1.2s ease-in-out infinite; }
+.d3-turn { transform-origin: center; animation: d3-turn 2.4s ease-in-out infinite; }
+.d3-pop { transform-origin: center; animation: d3-pop 1.8s ease-in-out infinite; }
+.d3-playhead { stroke: #ff4d4d; stroke-width: 2; animation: d3-play 3s linear infinite; }
+.d3-particle { animation: d3-rise-up 2.4s ease-out infinite; }
+.d3-orbit { fill: none; stroke: rgba(255,255,255,0.25); stroke-dasharray: 4 5; }
+.d3-float { animation: d3-float 2.5s ease-in-out infinite; }
+.d3-swivel { transform-box: fill-box; transform-origin: center; animation: d3-swivel 4s ease-in-out infinite; }
+.d3-ring { animation: d3-ring 3s ease-in-out infinite; }
+.d3-time { fill: #fff; font: 700 9px var(--font-body, sans-serif); text-anchor: middle; }
+.d3-building { fill: #24262c; stroke: rgba(226,196,106,0.7); }
+.d3-rise { transform-origin: bottom; animation: d3-grow 4s ease-in-out infinite; }
+
+@keyframes d3-blink { 50% { opacity: 0.3; } }
+@keyframes d3-bounce { 0%, 100% { transform: translateY(14px); } 50% { transform: translateY(-14px); } }
+@keyframes d3-turn { to { transform: rotate(180deg); } }
+@keyframes d3-pop { 0%, 100% { transform: scale(0.6); } 50% { transform: scale(1.15); } }
+@keyframes d3-play { to { transform: translateX(192px); } }
+@keyframes d3-rise-up { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--x), -76px); opacity: 0; } }
+@keyframes d3-float { 50% { transform: translateY(-4px); } }
+@keyframes d3-swivel { 0%, 100% { transform: scaleX(1) skewY(0deg); } 25% { transform: scaleX(0.6) skewY(5deg); } 75% { transform: scaleX(0.6) skewY(-5deg); } }
+@keyframes d3-ring { 0% { stroke-dashoffset: 94.2; } 70%, 100% { stroke-dashoffset: 0; } }
+@keyframes d3-grow { 0%, 100% { transform: scaleY(0.35); } 35%, 80% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .d3-box * { animation: none !important; } }
+
+/* ══════════ Tools section ══════════ */
+.d3-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.d3-tool { position: relative; display: flex; align-items: center; gap: 16px; padding: 20px; overflow: hidden; background: #101114; border-radius: 12px; transition: transform 0.3s, box-shadow 0.3s; }
+.d3-tool:hover { transform: translateY(-5px); box-shadow: 0 18px 30px -18px var(--c); }
+.d3-tool__icon { flex-shrink: 0; width: 52px; height: 52px; display: grid; place-items: center; border: 1.5px solid var(--c); border-radius: 12px; color: var(--c); font: 700 16px var(--font-body, sans-serif); }
+.d3-tool__name { margin: 0 0 4px; color: #fff; font: 600 15px var(--font-body, sans-serif); }
+.d3-tool__use { margin: 0; color: rgba(255,255,255,0.65); font: 13px var(--font-body, sans-serif); }
+.d3-tool__bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--c); transform-origin: left; animation: d3-tool-load 3s ease-in-out var(--d) infinite both; }
+@keyframes d3-tool-load { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@media (max-width: 900px) { .d3-tools { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 540px) { .d3-tools { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .d3-tool__bar { animation: none; } }

@@ -614,3 +614,105 @@
 .sp-wrapper.sp-wrapper .sp-card:nth-child(6) .sp-card__icon {
   --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M23%204v6h-6M1%2020v-6h6M3.5%209a9%209%200%200%201%2014.9-3.4L23%2010M1%2014l4.6%204.4A9%209%200%200%200%2020.5%2015%27/%3E%3C/svg%3E");
 }
+
+/* Feature card animations */
+.fv-box {
+  position: relative;
+  margin-bottom: 24px;
+  padding: 14px 8px 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 120%, rgba(201, 168, 76, 0.22), transparent 70%), #101114;
+}
+.fv-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fv-live {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 8px var(--font-body, sans-serif);
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.7);
+}
+.fv-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff4d4d;
+  animation: fv-blink 1.2s ease-in-out infinite;
+}
+
+/* Common */
+.fv-stroke { fill: none; stroke: #e2c46a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.fv-text { fill: #e2c46a; font: 600 13px var(--font-body, sans-serif); text-anchor: middle; }
+.fv-big { fill: #fff; font: 700 30px var(--font-heading, serif); text-anchor: middle; }
+.fv-track { fill: rgba(255, 255, 255, 0.14); }
+.fv-spin { animation: fv-spin 4s linear infinite; }
+
+/* Cutting */
+.fv-film { animation: fv-slide 2s linear infinite; }
+.fv-frame { fill: #24262c; stroke: rgba(255, 255, 255, 0.18); }
+.fv-hole { fill: #101114; }
+.fv-cutline { stroke: #ff4d4d; stroke-width: 1.5; stroke-dasharray: 5 4; animation: fv-blink 0.8s ease-in-out infinite; }
+.fv-blade-a { animation: fv-snip-a 0.8s ease-in-out infinite; }
+.fv-blade-b { animation: fv-snip-b 0.8s ease-in-out infinite; }
+
+/* Color grading */
+.fv-ring { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 4; }
+.fv-arc { fill: none; stroke-width: 4; stroke-linecap: round; }
+.fv-wander { animation: fv-wander 3s ease-in-out infinite; }
+.fv-level { transform-box: fill-box; transform-origin: left; animation: fv-level 2.4s ease-in-out infinite; }
+
+/* Sound */
+.fv-disc { fill: #050506; stroke: rgba(255, 255, 255, 0.25); }
+.fv-groove { fill: none; stroke: rgba(255, 255, 255, 0.14); }
+.fv-shine { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 2; stroke-linecap: round; }
+.fv-bar {
+  fill: #c9a84c;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: fv-beat 0.8s ease-in-out infinite alternate;
+}
+.fv-bar:nth-of-type(3n) { fill: #e2c46a; }
+.fv-bar:nth-of-type(4n) { fill: #ff7a59; }
+
+/* Formats + versions */
+.fv-format { opacity: 0; animation: fv-cycle 6s infinite; }
+.fv-screen { fill: rgba(201, 168, 76, 0.1); stroke: #e2c46a; stroke-width: 2; }
+
+/* Fast */
+.fv-bolt { fill: #c9a84c; animation: fv-blink 0.9s ease-in-out infinite; }
+.fv-speed { stroke: #e2c46a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 20 60; animation: fv-dash 0.9s linear infinite; }
+.fv-load { transform-box: fill-box; transform-origin: left; animation: fv-load 2.5s ease-in-out infinite; }
+
+@keyframes fv-spin { to { transform: rotate(360deg); } }
+@keyframes fv-slide { from { transform: translateX(-80px); } to { transform: translateX(-40px); } }
+@keyframes fv-blink { 50% { opacity: 0.3; } }
+@keyframes fv-snip-a { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(8deg); } }
+@keyframes fv-snip-b { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(-8deg); } }
+@keyframes fv-wander {
+  0%, 100% { transform: translate(-8px, 4px); }
+  33% { transform: translate(9px, -6px); }
+  66% { transform: translate(3px, 9px); }
+}
+@keyframes fv-level { 0%, 100% { transform: scaleX(0.25); } 50% { transform: scaleX(1); } }
+@keyframes fv-beat { from { transform: scaleY(0.12); } to { transform: scaleY(1); } }
+@keyframes fv-cycle {
+  0% { opacity: 0; }
+  5%, 30% { opacity: 1; }
+  35%, 100% { opacity: 0; }
+}
+@keyframes fv-dash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 80; } }
+@keyframes fv-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-box * { animation: none !important; }
+  .fv-format:first-of-type { opacity: 1; }
+}
