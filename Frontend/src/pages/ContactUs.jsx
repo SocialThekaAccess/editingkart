@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import "./ContactUs.css";
-import HeroSlider from "../HeroSlider/HeroSlider";
+import HeroSlider from "../components/HeroSlider/HeroSlider";
 
 /* ── SVG icons (inline, no external deps) ── */
 const MailIcon = () => (
@@ -121,7 +122,12 @@ export default function ContactUs() {
   };
 
   return (
-    <div className="cu-wrapper">
+    <>
+      <Helmet>
+        <title>Contact Us - Editing Cart</title>
+        <meta name="description" content="Get in touch with Editing Cart. Let's discuss your next video project and bring your vision to life." />
+      </Helmet>
+      <div className="cu-wrapper">
 
       {/* Decorative background lines */}
       <div className="cu-bg-lines" aria-hidden="true" />
@@ -513,5 +519,6 @@ export default function ContactUs() {
         }
       `}</style>
     </div>
+    </>
   );
 }

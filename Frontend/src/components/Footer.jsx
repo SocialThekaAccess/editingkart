@@ -1,15 +1,44 @@
+import { Link, useNavigate } from "react-router-dom";
 import { PlayIcon, InstagramIcon, YoutubeIcon, LinkedinIcon, ArrowIcon, MailIcon } from "../components/icons";
 import { QUICK_LINKS, SOCIAL } from "../constants";
 import "./Footer.css";
 
 const SOCIAL_ICONS = { Instagram: InstagramIcon, Youtube: YoutubeIcon, Linkedin: LinkedinIcon };
 
-const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-
-const SERVICES_LIST = ["Video Editing", "Color Grading", "Motion Graphics", "Sound Design"];
+const SERVICES_LIST = [
+  { label: "Video Editing", route: "/services/video-editing" },
+  { label: "3D", route: "/services/3d" },
+  { label: "CGI", route: "/services/cgi" },
+];
 
 export default function Footer() {
+  const navigate = useNavigate();
   const year = new Date().getFullYear();
+
+  const scrollTo = (id) => {
+    if (id === "home") {
+      navigate("/");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (id === "about") {
+      navigate("/about");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (id === "contact") {
+      navigate("/contact");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      // If on home page, scroll to section
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        // Not on home, go home first then scroll
+        navigate("/");
+        setTimeout(() => {
+          document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
+    }
+  };
 
   return (
     <footer aria-label="Footer" className="footer">
@@ -109,10 +138,10 @@ export default function Footer() {
             </p>
             <ul className="footer-list">
               {SERVICES_LIST.map((s) => (
-                <li key={s}>
-                  <button onClick={() => scrollTo("services")} className="footer-list-btn">
+                <li key={s.label}>
+                  <button onClick={() => { navigate(s.route); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="footer-list-btn">
                     <span className="footer-list-dash" />
-                    {s}
+                    {s.label}
                   </button>
                 </li>
               ))}

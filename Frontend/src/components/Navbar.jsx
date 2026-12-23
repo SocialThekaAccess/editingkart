@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { PlayIcon } from "../components/icons";
 import { NAV_LINKS } from "../constants";
-import Logo from "../assets/Logo.png";
+import logoImg from "../assets/Logo.png";
 import "./Navbar.css";
 
 /* ── Services dropdown data ── */
@@ -44,13 +46,16 @@ const ChevronIcon = ({ className }) => (
   </svg>
 );
 
+/* Jin pages ke hero par navbar transparent chahiye */
+const TRANSPARENT_PAGES = ["about", "video", "3d", "cgi"];
+
 /**
  * Navbar
  * Props:
- *   onNavigate(page: "home" | "about") — called when switching pages
- *   currentPage: "home" | "about"
+ *   currentPage: "home" | "about" | "contact" | "video" | "3d" | "cgi"
  */
-export default function Navbar({ onNavigate, currentPage }) {
+export default function Navbar({ currentPage }) {
+  const navigate = useNavigate();
   const [scrolled,           setScrolled]           = useState(false);
   const [open,               setOpen]               = useState(false);
   const [activeId,           setActiveId]           = useState("home");
@@ -60,12 +65,24 @@ export default function Navbar({ onNavigate, currentPage }) {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const observerRef = useRef(null);
 
+  /* Check if on a non-home page */
+  const isNonHomePage = currentPage && currentPage !== "home";
+
   /* Scroll listener */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => {
+      /* Hero khatam hone tak transparent */
+      const limit = TRANSPARENT_PAGES.includes(currentPage) ? window.innerHeight - 90 : 32;
+      setScrolled(window.scrollY > limit);
+    };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [currentPage]);
 
   /* Close mobile drawer on desktop resize */
   useEffect(() => {
@@ -113,6 +130,7 @@ export default function Navbar({ onNavigate, currentPage }) {
     if (currentPage === "about")   setActiveId("about");
     if (currentPage === "contact") setActiveId("contact");
     if (currentPage === "home")    setActiveId("home");
+    if (["video", "3d", "cgi"].includes(currentPage)) setActiveId("services");
   }, [currentPage]);
 
   /* Logo entrance animation */
@@ -128,21 +146,21 @@ export default function Navbar({ onNavigate, currentPage }) {
 
     /* "About Us" → switch to about page */
     if (id === "about") {
-      onNavigate?.("about");
+      navigate("/about");
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
     /* "Contact Us" → switch to contact page */
     if (id === "contact") {
-      onNavigate?.("contact");
+      navigate("/contact");
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
     /* Any other link while on a sub-page → go home first, then scroll */
     if (currentPage !== "home") {
-      onNavigate?.("home");
+      navigate("/");
       setTimeout(() => {
         document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
       }, 80);
@@ -153,13 +171,16 @@ export default function Navbar({ onNavigate, currentPage }) {
   };
 
   const goHome = () => {
-    onNavigate?.("home");
+    navigate("/");
     window.scrollTo({ top: 0, behavior: "smooth" });
     setOpen(false);
   };
 
+  /* Sirf TRANSPARENT_PAGES ke hero par transparent */
+  const transparent = TRANSPARENT_PAGES.includes(currentPage) && !scrolled && !open;
+
   return (
-    <header className={`nb-header ${scrolled ? "nb-header--scrolled" : ""}`}>
+    <header className={`nb-header ${transparent ? "nb-header--transparent" : scrolled || isNonHomePage ? "nb-header--scrolled" : ""}`}>
       <div className="nb-inner">
 
         {/* ── Logo ── */}
@@ -168,11 +189,7 @@ export default function Navbar({ onNavigate, currentPage }) {
           aria-label="Go to home"
           className={`nb-logo ${logoAnimated ? "nb-logo--ready" : ""}`}
         >
-          <img
-            src={Logo}
-            alt="EditingKart Logo"
-            style={{ height: "56px", width: "auto", objectFit: "contain" }}
-          />
+          <img src={logoImg} alt="Editing Cart" className="nb-logo__img" />
         </button>
 
         {/* ── Desktop nav ── */}
@@ -209,7 +226,12 @@ export default function Navbar({ onNavigate, currentPage }) {
                     <button
                       key={item.id}
                       role="menuitem"
-                      onClick={() => { setServicesOpen(false); onNavigate?.(item.id); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                      onClick={() => { 
+                        setServicesOpen(false); 
+                        const routes = { video: "/services/video-editing", "3d": "/services/3d", cgi: "/services/cgi" };
+                        navigate(routes[item.id]); 
+                        window.scrollTo({ top: 0, behavior: "smooth" }); 
+                      }}
                       className="nb-dropdown__item"
                     >
                       <div className="nb-dropdown__item-icon">{item.icon}</div>
@@ -272,7 +294,12 @@ export default function Navbar({ onNavigate, currentPage }) {
                     {SERVICES_DROPDOWN.map((item) => (
                       <button
                         key={item.id}
-                        onClick={() => { setOpen(false); onNavigate?.(item.id); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                        onClick={() => { 
+                          setOpen(false); 
+                          const routes = { video: "/services/video-editing", "3d": "/services/3d", cgi: "/services/cgi" };
+                          navigate(routes[item.id]); 
+                          window.scrollTo({ top: 0, behavior: "smooth" }); 
+                        }}
                         className="nb-drawer__subitem"
                       >
                         <div className="nb-drawer__subitem-icon">{item.icon}</div>

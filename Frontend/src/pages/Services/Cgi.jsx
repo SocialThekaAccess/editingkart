@@ -1,56 +1,60 @@
 import { useState, useEffect, useRef } from "react";
-import "./3D.css";
+import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import "./Cgi.css";
 
 const SLIDES = [
   {
-    img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1600&q=85&fit=crop&auto=format",
-    tag: "3D Animation",
-    caption: "Motion brought to life in three dimensions",
+    img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85&fit=crop&auto=format",
+    tag: "Visual Effects",
+    caption: "The impossible, made indistinguishable",
   },
   {
-    img: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=1600&q=85&fit=crop&auto=format",
-    tag: "Product Renders",
-    caption: "Photorealistic visualisation at 4K",
+    img: "https://images.unsplash.com/photo-1620121692029-d088224ddc74?w=1600&q=85&fit=crop&auto=format",
+    tag: "CGI Compositing",
+    caption: "CG seamlessly woven into live action",
   },
   {
-    img: "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=1600&q=85&fit=crop&auto=format",
-    tag: "Motion Graphics",
-    caption: "Dynamic titles & brand identity in motion",
+    img: "https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=1600&q=85&fit=crop&auto=format",
+    tag: "Environment FX",
+    caption: "Virtual worlds built frame by frame",
   },
   {
-    img: "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=85&fit=crop&auto=format",
-    tag: "Architectural Viz",
-    caption: "Spaces that don't exist yet, rendered today",
+    img: "https://images.unsplash.com/photo-1640622842935-3e46929d5c28?w=1600&q=85&fit=crop&auto=format",
+    tag: "Destruction FX",
+    caption: "Explosions, fire, and chaos — safely rendered",
   },
 ];
 
 const STEPS = [
-  { num: "01", title: "Concept & Brief",     desc: "We align on style, mood board, references, and technical requirements before opening any 3D software." },
-  { num: "02", title: "Modelling & Rigging", desc: "Geometry built to spec — hard-surface, organic, or product. Rigs prepared for animation if needed." },
-  { num: "03", title: "Animation & VFX",     desc: "Keyframe or procedural animation. Particle systems, simulations, motion-graphics integration." },
-  { num: "04", title: "Render & Composite",  desc: "High-fidelity renders in cycles or Redshift. Final composite in After Effects, delivered frame-perfect." },
+  { num: "01", title: "Shoot Analysis",     desc: "We study the live footage — tracking markers, camera movement, lighting conditions — before building the CG layer." },
+  { num: "02", title: "Match Move & Track", desc: "Camera solve and object tracking to within sub-pixel accuracy. The CG lives exactly where it belongs." },
+  { num: "03", title: "CG Build & Light",   desc: "Assets modelled and lit to match the real-world environment. Shadow catchers, ambient occlusion, lens distortion." },
+  { num: "04", title: "Composite & Grade",  desc: "CG layered into the plate frame-by-frame. Final colour grade ties everything together." },
 ];
 
 const FEATURES = [
-  { icon: "🧊", title: "3D Modelling",         desc: "Precise hard-surface and organic models built for film, product visualization, or game pipelines." },
-  { icon: "🎬", title: "Motion Graphics",       desc: "Logo animations, title sequences, lower-thirds — all driven by your brand identity." },
-  { icon: "💡", title: "Lighting & Shading",    desc: "HDRI and studio lighting setups. PBR materials that match real-world surfaces." },
-  { icon: "🌀", title: "Particle & Simulation", desc: "Fluid, smoke, fire, cloth simulations that integrate seamlessly with live footage." },
-  { icon: "🖥️", title: "Product Visualization", desc: "360° product renders for e-commerce, launch videos, and interactive presentations." },
-  { icon: "📐", title: "Architectural Viz",     desc: "Interior and exterior walk-throughs. Photorealistic renders for real estate and design." },
+  { icon: "🎭", title: "VFX Compositing",       desc: "CG elements seamlessly integrated into live-action footage — impossible without the seam showing." },
+  { icon: "🔮", title: "Environment Replacement", desc: "Full sky replacement, set extensions, and virtual backdrops at feature-film quality." },
+  { icon: "💥", title: "Destruction & FX",       desc: "Explosions, crashes, fire, water, structural destruction — all rendered to broadcast spec." },
+  { icon: "👁️", title: "Character & Creature",   desc: "Photorealistic CG creatures, digital doubles, and character FX integrated with live talent." },
+  { icon: "🏙️", title: "Set Extension",          desc: "Extend or replace physical sets digitally. Build environments that don't exist." },
+  { icon: "🎞️", title: "De-aging & Beauty FX",   desc: "Skin retouching, de-aging, wire removal, and object removal delivered at high resolution." },
 ];
 
-const TOOLS = ["Cinema 4D", "Blender", "3ds Max", "After Effects", "Redshift", "Octane Render", "ZBrush", "Substance Painter", "Houdini"];
+const TOOLS = ["Nuke", "After Effects", "Cinema 4D", "Houdini", "SideFX Vellum", "Foundry Mari", "Blackmagic Fusion", "PFTrack", "Silhouette FX"];
 
 const STATS = [
-  { value: "60+",  label: "3D Projects" },
-  { value: "4K",   label: "Render Output" },
-  { value: "360°", label: "Product Viz" },
+  { value: "40+", label: "CGI Projects"   },
+  { value: "8K",  label: "Max Resolution" },
+  { value: "VFX", label: "Grade Quality"  },
 ];
 
-export default function ThreeD({ onNavigate }) {
+export default function Cgi() {
+  const navigate = useNavigate();
+  
   const go = (id) => {
-    onNavigate?.("home");
+    navigate("/");
     setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 80);
   };
 
@@ -75,9 +79,14 @@ export default function ThreeD({ onNavigate }) {
   }, [current, animating]);
 
   return (
-    <div className="sp-wrapper">
+    <>
+      <Helmet>
+        <title>CGI Services - Editing Cart</title>
+        <meta name="description" content="Photorealistic CGI and visual effects. Transform impossible ideas into stunning reality with our advanced computer-generated imagery." />
+      </Helmet>
+      <div className="sp-wrapper">
 
-      <section className="sp-hero" aria-label="3D Service">
+      <section className="sp-hero" aria-label="CGI Service">
 
         {SLIDES.map((slide, i) => (
           <div
@@ -102,11 +111,11 @@ export default function ThreeD({ onNavigate }) {
             <span className="sp-hero__eyebrow-text">Our Services</span>
           </div>
           <h1 className="sp-hero__title">
-            3D Motion<br /><span>&amp; Animation</span>
+            CGI &amp; Visual<br /><span>Effects</span>
           </h1>
           <p className="sp-hero__sub">
-            From product visualization to full CGI sequences — we build, rig, animate,
-            and render 3D worlds that are indistinguishable from reality.
+            Photorealistic computer-generated imagery seamlessly composited into live-action footage.
+            We make the impossible look like it actually happened.
           </p>
           <div className="sp-hero__ctas">
             <button onClick={() => go("contact")} className="btn-primary">Start a Project</button>
@@ -154,24 +163,23 @@ export default function ThreeD({ onNavigate }) {
         <div className="sp-section-top">
           <div className="sp-section-left">
             <div className="sp-section-label">What We Do</div>
-            <h2 className="sp-section-heading">Depth<br />Without Limits</h2>
+            <h2 className="sp-section-heading">Reality,<br />Extended.</h2>
             <p className="sp-body-text">
-              Our 3D pipeline is built for commercial production. Whether you need a product
-              launch video, an architectural walkthrough, or a full CGI title sequence —
-              we deliver at broadcast quality.
+              CGI isn't just explosions. It's the subtle set extension nobody notices.
+              It's the wire that was never there. It's the product that didn't exist yet
+              sitting perfectly in a real environment.
             </p>
             <p className="sp-body-text">
-              Cinema 4D, Blender, and Houdini depending on the job. Every project rendered
-              at 4K minimum with photorealistic materials.
+              Our VFX pipeline runs on Nuke and Houdini — the same tools used on feature films.
             </p>
             <div className="sp-section-pills">
-              <span className="sp-pill">4K Renders</span>
-              <span className="sp-pill">Motion Graphics</span>
-              <span className="sp-pill">Product Viz</span>
+              <span className="sp-pill">8K Output</span>
+              <span className="sp-pill">VFX Compositing</span>
+              <span className="sp-pill">Match Move</span>
             </div>
           </div>
 
-          <ol className="sp-steps" aria-label="3D production process">
+          <ol className="sp-steps" aria-label="CGI production process">
             {STEPS.map((s) => (
               <li key={s.num} className="sp-step">
                 <span className="sp-step__num">{s.num}</span>
@@ -188,7 +196,7 @@ export default function ThreeD({ onNavigate }) {
       <section className="sp-cards-section">
         <div className="sp-cards-inner">
           <div className="sp-section-label">What's Included</div>
-          <h2 className="sp-section-heading">Full 3D Production Suite</h2>
+          <h2 className="sp-section-heading">Full VFX Production Pipeline</h2>
           <div className="sp-cards-grid">
             {FEATURES.map((f) => (
               <div key={f.title} className="sp-card">
@@ -203,7 +211,7 @@ export default function ThreeD({ onNavigate }) {
 
       <section className="sp-tools-section">
         <div className="sp-section-label">Tools We Use</div>
-        <h2 className="sp-section-heading">Industry-Standard 3D Pipeline</h2>
+        <h2 className="sp-section-heading">Feature-Film Grade Software</h2>
         <div className="sp-divider" />
         <div className="sp-tools-grid">
           {TOOLS.map((t) => <span key={t} className="sp-tool-pill">{t}</span>)}
@@ -213,13 +221,14 @@ export default function ThreeD({ onNavigate }) {
       <section className="sp-cta">
         <div className="sp-cta-inner">
           <div>
-            <h2 className="sp-cta__heading">Have a 3D project in mind?</h2>
-            <p className="sp-cta__sub">Tell us your concept and we'll scope it out. Quote delivered in 24 hours.</p>
+            <h2 className="sp-cta__heading">Need something that doesn&apos;t exist?</h2>
+            <p className="sp-cta__sub">We build it in CG. Send us your brief and we'll scope the VFX shot list.</p>
           </div>
           <button onClick={() => go("contact")} className="btn-primary">Get a Free Quote</button>
         </div>
       </section>
 
     </div>
+    </>
   );
 }

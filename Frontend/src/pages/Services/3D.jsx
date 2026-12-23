@@ -1,62 +1,65 @@
 import { useState, useEffect, useRef } from "react";
-import "./VideoEditing.css";
+import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import "./3D.css";
 
-/* ── Hero background slides ── */
 const SLIDES = [
   {
-    img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1600&q=85&fit=crop&auto=format",
-    tag: "Film Production",
-    caption: "Cinematic storytelling at every frame",
+    img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1600&q=85&fit=crop&auto=format",
+    tag: "3D Animation",
+    caption: "Motion brought to life in three dimensions",
   },
   {
-    img: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1600&q=85&fit=crop&auto=format",
-    tag: "Color Grading",
-    caption: "Every scene, perfectly graded",
+    img: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=1600&q=85&fit=crop&auto=format",
+    tag: "Product Renders",
+    caption: "Photorealistic visualisation at 4K",
   },
   {
-    img: "https://images.unsplash.com/photo-1598387993281-cecf8b71a8f8?w=1600&q=85&fit=crop&auto=format",
-    tag: "Post Production",
-    caption: "From raw footage to final cut",
+    img: "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=1600&q=85&fit=crop&auto=format",
+    tag: "Motion Graphics",
+    caption: "Dynamic titles & brand identity in motion",
   },
   {
-    img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1600&q=85&fit=crop&auto=format",
-    tag: "Brand Films",
-    caption: "Stories that move your audience",
+    img: "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=85&fit=crop&auto=format",
+    tag: "Architectural Viz",
+    caption: "Spaces that don't exist yet, rendered today",
   },
 ];
 
 const STEPS = [
-  { num: "01", title: "Footage Review",     desc: "We go through all raw files, log selects, and map out a story structure before touching the timeline." },
-  { num: "02", title: "Rough Cut",          desc: "A full assembly edit is delivered within 48 hours — pacing, sequence, and narrative locked." },
-  { num: "03", title: "Color & Audio",      desc: "Every clip gets graded to a consistent look. Dialogue is cleaned, music is mixed, SFX placed." },
-  { num: "04", title: "Revisions & Export", desc: "Up to 3 revision rounds. Final delivery in your required format — 4K, compressed web, vertical crop." },
+  { num: "01", title: "Concept & Brief",     desc: "We align on style, mood board, references, and technical requirements before opening any 3D software." },
+  { num: "02", title: "Modelling & Rigging", desc: "Geometry built to spec — hard-surface, organic, or product. Rigs prepared for animation if needed." },
+  { num: "03", title: "Animation & VFX",     desc: "Keyframe or procedural animation. Particle systems, simulations, motion-graphics integration." },
+  { num: "04", title: "Render & Composite",  desc: "High-fidelity renders in cycles or Redshift. Final composite in After Effects, delivered frame-perfect." },
 ];
 
 const FEATURES = [
-  { icon: "✂️", title: "Precision Cutting",    desc: "Every edit is intentional. We cut for emotion first, pacing second." },
-  { icon: "🎨", title: "Color Grading",         desc: "Cinematic LUTs, scene-by-scene grading, consistent look across the full timeline." },
-  { icon: "🎵", title: "Sound Design",          desc: "Score selection, dialogue clean-up, SFX placement, final mix for any platform." },
-  { icon: "📱", title: "Multi-Format Delivery", desc: "16:9, 9:16, 1:1 — every aspect ratio cut and exported, ready for any channel." },
-  { icon: "⚡", title: "Fast Turnaround",        desc: "Rough cut in 48h. Most projects delivered within 5–7 business days." },
-  { icon: "🔄", title: "Unlimited Revisions",   desc: "We iterate until you're 100% satisfied. No hidden revision charges." },
+  { icon: "🧊", title: "3D Modelling",         desc: "Precise hard-surface and organic models built for film, product visualization, or game pipelines." },
+  { icon: "🎬", title: "Motion Graphics",       desc: "Logo animations, title sequences, lower-thirds — all driven by your brand identity." },
+  { icon: "💡", title: "Lighting & Shading",    desc: "HDRI and studio lighting setups. PBR materials that match real-world surfaces." },
+  { icon: "🌀", title: "Particle & Simulation", desc: "Fluid, smoke, fire, cloth simulations that integrate seamlessly with live footage." },
+  { icon: "🖥️", title: "Product Visualization", desc: "360° product renders for e-commerce, launch videos, and interactive presentations." },
+  { icon: "📐", title: "Architectural Viz",     desc: "Interior and exterior walk-throughs. Photorealistic renders for real estate and design." },
 ];
 
-const TOOLS = ["Adobe Premiere Pro", "DaVinci Resolve", "Adobe After Effects", "Adobe Audition", "Frame.io", "Final Cut Pro X", "Red Giant", "Neat Video"];
+const TOOLS = ["Cinema 4D", "Blender", "3ds Max", "After Effects", "Redshift", "Octane Render", "ZBrush", "Substance Painter", "Houdini"];
 
 const STATS = [
-  { value: "150+", label: "Videos Delivered" },
-  { value: "48h",  label: "First Cut" },
-  { value: "100%", label: "Satisfaction" },
+  { value: "60+",  label: "3D Projects" },
+  { value: "4K",   label: "Render Output" },
+  { value: "360°", label: "Product Viz" },
 ];
 
-export default function VideoEditing({ onNavigate }) {
+export default function ThreeD() {
+  const navigate = useNavigate();
+  
   const go = (id) => {
-    onNavigate?.("home");
+    navigate("/");
     setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 80);
   };
 
-  const [current,  setCurrent]  = useState(0);
-  const [prev,     setPrev]     = useState(null);
+  const [current,   setCurrent]   = useState(0);
+  const [prev,      setPrev]      = useState(null);
   const [animating, setAnimating] = useState(false);
   const timerRef = useRef(null);
 
@@ -70,19 +73,21 @@ export default function VideoEditing({ onNavigate }) {
 
   const next = () => goTo((current + 1) % SLIDES.length);
 
-  /* Auto-advance every 5s */
   useEffect(() => {
     timerRef.current = setInterval(next, 5000);
     return () => clearInterval(timerRef.current);
   }, [current, animating]);
 
   return (
-    <div className="sp-wrapper">
+    <>
+      <Helmet>
+        <title>3D Animation Services - Editing Cart</title>
+        <meta name="description" content="Professional 3D animation, motion graphics, and product visualization. Bring depth and dimension to your creative projects." />
+      </Helmet>
+      <div className="sp-wrapper">
 
-      {/* ══════════════ HERO ══════════════ */}
-      <section className="sp-hero" aria-label="Video Editing Service">
+      <section className="sp-hero" aria-label="3D Service">
 
-        {/* Slide backgrounds */}
         {SLIDES.map((slide, i) => (
           <div
             key={i}
@@ -92,28 +97,25 @@ export default function VideoEditing({ onNavigate }) {
           />
         ))}
 
-        {/* Overlays */}
         <div className="sp-hero__overlay" />
         <div className="sp-hero__bottom-fade" />
 
-        {/* Slide tag — top right */}
         <div className="sp-hero__slide-tag" key={current}>
           <span className="sp-hero__slide-tag-dot" />
           {SLIDES[current].tag}
         </div>
 
-        {/* Main content */}
         <div className="sp-hero__content">
           <div className="sp-hero__eyebrow">
             <span className="sp-hero__eyebrow-line" />
             <span className="sp-hero__eyebrow-text">Our Services</span>
           </div>
           <h1 className="sp-hero__title">
-            Video<br /><span>Editing</span>
+            3D Motion<br /><span>&amp; Animation</span>
           </h1>
           <p className="sp-hero__sub">
-            Raw footage transformed into cinematic stories. Every cut is intentional,
-            every frame earns its place — from 15-second reels to feature-length films.
+            From product visualization to full CGI sequences — we build, rig, animate,
+            and render 3D worlds that are indistinguishable from reality.
           </p>
           <div className="sp-hero__ctas">
             <button onClick={() => go("contact")} className="btn-primary">Start a Project</button>
@@ -121,14 +123,10 @@ export default function VideoEditing({ onNavigate }) {
           </div>
         </div>
 
-        {/* ── Slider controls — bottom bar ── */}
         <div className="sp-hero__slider-bar">
-          {/* Caption */}
           <p className="sp-hero__caption" key={`cap-${current}`}>
             {SLIDES[current].caption}
           </p>
-
-          {/* Dots + counter */}
           <div className="sp-hero__slider-right">
             <div className="sp-hero__dots">
               {SLIDES.map((_, i) => (
@@ -146,7 +144,6 @@ export default function VideoEditing({ onNavigate }) {
           </div>
         </div>
 
-        {/* Stats */}
         <div className="sp-hero__stats">
           {STATS.map((s) => (
             <div key={s.label} className="sp-hero__stat">
@@ -156,7 +153,6 @@ export default function VideoEditing({ onNavigate }) {
           ))}
         </div>
 
-        {/* Progress bar */}
         <div className="sp-hero__progress">
           <div className="sp-hero__progress-fill" key={`prog-${current}`} />
         </div>
@@ -167,23 +163,24 @@ export default function VideoEditing({ onNavigate }) {
         <div className="sp-section-top">
           <div className="sp-section-left">
             <div className="sp-section-label">What We Do</div>
-            <h2 className="sp-section-heading">The Edit That<br />Holds Attention</h2>
+            <h2 className="sp-section-heading">Depth<br />Without Limits</h2>
             <p className="sp-body-text">
-              We don't just cut footage — we build narratives. From the first selects
-              review to the final export, every decision is made with your audience in mind.
+              Our 3D pipeline is built for commercial production. Whether you need a product
+              launch video, an architectural walkthrough, or a full CGI title sequence —
+              we deliver at broadcast quality.
             </p>
             <p className="sp-body-text">
-              Weddings, brand films, documentaries, YouTube, social shorts — our workflow
-              is built for speed without sacrificing quality.
+              Cinema 4D, Blender, and Houdini depending on the job. Every project rendered
+              at 4K minimum with photorealistic materials.
             </p>
             <div className="sp-section-pills">
-              <span className="sp-pill">48h First Cut</span>
-              <span className="sp-pill">4K Delivery</span>
-              <span className="sp-pill">3 Revisions</span>
+              <span className="sp-pill">4K Renders</span>
+              <span className="sp-pill">Motion Graphics</span>
+              <span className="sp-pill">Product Viz</span>
             </div>
           </div>
 
-          <ol className="sp-steps" aria-label="Editing process">
+          <ol className="sp-steps" aria-label="3D production process">
             {STEPS.map((s) => (
               <li key={s.num} className="sp-step">
                 <span className="sp-step__num">{s.num}</span>
@@ -197,11 +194,10 @@ export default function VideoEditing({ onNavigate }) {
         </div>
       </section>
 
-      {/* ── Feature cards ── */}
       <section className="sp-cards-section">
         <div className="sp-cards-inner">
           <div className="sp-section-label">What's Included</div>
-          <h2 className="sp-section-heading">Everything in One Package</h2>
+          <h2 className="sp-section-heading">Full 3D Production Suite</h2>
           <div className="sp-cards-grid">
             {FEATURES.map((f) => (
               <div key={f.title} className="sp-card">
@@ -214,27 +210,26 @@ export default function VideoEditing({ onNavigate }) {
         </div>
       </section>
 
-      {/* ── Tools ── */}
       <section className="sp-tools-section">
         <div className="sp-section-label">Tools We Use</div>
-        <h2 className="sp-section-heading">Industry-Standard Software</h2>
+        <h2 className="sp-section-heading">Industry-Standard 3D Pipeline</h2>
         <div className="sp-divider" />
         <div className="sp-tools-grid">
           {TOOLS.map((t) => <span key={t} className="sp-tool-pill">{t}</span>)}
         </div>
       </section>
 
-      {/* ── CTA ── */}
       <section className="sp-cta">
         <div className="sp-cta-inner">
           <div>
-            <h2 className="sp-cta__heading">Ready to start your project?</h2>
-            <p className="sp-cta__sub">Send us your footage. We'll reply with a quote and timeline within 24 hours.</p>
+            <h2 className="sp-cta__heading">Have a 3D project in mind?</h2>
+            <p className="sp-cta__sub">Tell us your concept and we'll scope it out. Quote delivered in 24 hours.</p>
           </div>
           <button onClick={() => go("contact")} className="btn-primary">Get a Free Quote</button>
         </div>
       </section>
 
     </div>
+    </>
   );
 }
